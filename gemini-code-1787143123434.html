@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crie sua Aventura</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: #1e1e1e;
+      padding: 2rem;
+      border-radius: 12px;
+      max-width: 600px;
+      width: 90%;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .btn-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    button {
+      background-color: #d1b3ff;
+      color: #121212;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    button:hover {
+      background-color: #b580ff;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <p id="texto-passo"></p>
+    <div id="opcoes" class="btn-container"></div>
+  </div>
+
+  <script>
+    const passos = {
+      0: {
+        texto: "Um dia desses, dentro de um livro antigo da biblioteca da escola, você descobre um mapa enigmático apontando para um tesouro esquecido na Ilha do Marajó. Para onde você decide ir primeiro para investigar?",
+        opcoes: [
+          { texto: "Belém", proximo: 1 },
+          { texto: "Manaus", proximo: 2 }
+        ]
+      },
+      1: {
+        texto: "Você desembarca em Belém e vai até o Mercado do Ver-o-Peso em busca de informações sobre velhos navegadores da região.",
+        opcoes: [
+          { texto: "Procurar pistas nas barracas de ervas", proximo: 3 },
+          { texto: "Desistir e voltar para casa", proximo: 4 }
+        ]
+      },
+      2: {
+        texto: "Em Manaus, você visita a biblioteca do Teatro Amazonas, onde encontra registros históricos que mencionam o mapa. A próxima pista está num ponto turístico local.",
+        opcoes: [
+          { texto: "Investigar o Encontro das Águas", proximo: 5 },
+          { texto: "Explorar as ruínas próximas na floresta", proximo: 6 }
+        ]
+      },
+      3: {
+        texto: "Um comerciante antigo lhe entrega um amuleto entalhado e revela que o próximo passo está no coração da floresta no Amazonas.",
+        opcoes: [
+          { texto: "Seguir para o Amazonas", proximo: 7 }
+        ]
+      },
+      4: {
+        texto: "Você decide que a viagem é muito arriscada e retorna para casa, mas sempre se pergunta sobre os mistérios que deixou para trás.",
+        opcoes: [
+          { texto: "Recomeçar aventura", proximo: 0 }
+        ]
+      },
+      5: {
+        texto: "Durante o passeio de barco, você avista uma inscrição esculpida em uma pedra antiga na margem, indicando a rota final no Amazonas.",
+        opcoes: [
+          { texto: "Viajar para o Amazonas", proximo: 7 }
+        ]
+      },
+      6: {
+        texto: "Você encontra uma caverna escondida, mas ela acaba em um beco sem saída. A única opção é retornar ao Teatro Amazonas.",
+        opcoes: [
+          { texto: "Voltar e explorar o Teatro Amazonas", proximo: 8 }
+        ]
+      },
+      7: {
+        texto: "Chegando à região demarcada no Amazonas, a trilha se divide em duas ao redor de um rio caudaloso.",
+        opcoes: [
+          { texto: "Seguir pelo rio à esquerda", proximo: 9 },
+          { texto: "Seguir pelo rio à direita", proximo: 10 }
+        ]
+      },
+      8: {
+        texto: "De volta ao Teatro, você revisa os livros com mais atenção e descobre a localização exata do mapa. Agora é hora do destino final!",
+        opcoes: [
+          { texto: "Seguir para o Amazonas", proximo: 7 }
+        ]
+      },
+      9: {
+        texto: "O rio à esquerda leva você a uma cachoeira oculta. Atrás do véu de água, surge a entrada de uma cidade perdida!",
+        opcoes: [
+          { texto: "Explorar a cidade perdida", proximo: 11 }
+        ]
+      },
+      10: {
+        texto: "O rio à direita termina em um pântano fechado e denso. Não há caminhos ou sinais da cidade por aqui.",
+        opcoes: [
+          { texto: "Retornar e tentar o outro rio", proximo: 12 }
+        ]
+      },
+      11: {
+        texto: "Dentro da cidade perdida, você descobre relíquias e tesouros inestimáveis. Você decide dedicar sua vida a estudar e proteger esse local histórico. Fim da jornada!",
+        opcoes: [
+          { texto: "Jogar novamente", proximo: 0 }
+        ]
+      },
+      12: {
+        texto: "Você volta até a bifurcação, pega o caminho da esquerda e finalmente encontra a cachoeira e a entrada para a cidade perdida!",
+        opcoes: [
+          { texto: "Explorar a cidade perdida", proximo: 11 }
+        ]
+      }
+    };
+
+    function mostrarPasso(index) {
+      const passoAtual = passos[index];
+      document.getElementById("texto-passo").innerText = passoAtual.texto;
+      
+      const containerOpcoes = document.getElementById("opcoes");
+      containerOpcoes.innerHTML = "";
+
+      passoAtual.opcoes.forEach(opcao => {
+        const botao = document.createElement("button");
+        botao.innerText = opcao.texto;
+        botao.onclick = () => mostrarPasso(opcao.proximo);
+        containerOpcoes.appendChild(botao);
+      });
+    }
+
+    mostrarPasso(0);
+  </script>
+
+</body>
+</html>
